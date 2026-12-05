@@ -5,6 +5,7 @@ export const FOODS = {
   "psyllium husk":     { kcal: 350, protein: 2,    fat: 0.5,  carbs: 85,   fiber: 80,   sugar: 0,   sodium: 50 },
   "ground flax":         { kcal: 534, protein: 18.3, fat: 42.2, carbs: 28.9, fiber: 27.3, sugar: 1.6, sodium: 30 },
   "hemp flour":        { kcal: 350, protein: 33,   fat: 11,   carbs: 35,   fiber: 30,   sugar: 2,   sodium: 10 },
+  "amaranth flour":    { kcal: 371, protein: 13.6, fat: 7,    carbs: 65.3, fiber: 6.7,  sugar: 1.7, sodium: 4 },
   "buckwheat flour":   { kcal: 335, protein: 12.6, fat: 3.1,  carbs: 70.6, fiber: 10,   sugar: 2.6, sodium: 11 },
   "sorghum flour":     { kcal: 359, protein: 8.4,  fat: 3.3,  carbs: 76.6, fiber: 6.6,  sugar: 1.9, sodium: 3 },
   "brown rice flour":  { kcal: 363, protein: 7.2,  fat: 2.8,  carbs: 76.5, fiber: 4.6,  sugar: 0.9, sodium: 8 },
@@ -15,6 +16,7 @@ export const FOODS = {
   "instant yeast":     { kcal: 325, protein: 40.4, fat: 7.6,  carbs: 41.2, fiber: 26.9, sugar: 0,   sodium: 51 },
   "pumpkin seeds":     { kcal: 559, protein: 30.2, fat: 49.1, carbs: 10.7, fiber: 6,    sugar: 1.4, sodium: 7,  cup: 129 },
   "sesame seeds":      { kcal: 573, protein: 17.7, fat: 49.7, carbs: 23.4, fiber: 11.8, sugar: 0.3, sodium: 11, cup: 144 },
+  "black sesame seeds": { kcal: 573, protein: 17.7, fat: 49.7, carbs: 23.4, fiber: 11.8, sugar: 0.3, sodium: 11, cup: 144 },
   "sunflower seeds":   { kcal: 584, protein: 20.8, fat: 51.5, carbs: 20,   fiber: 8.6,  sugar: 2.6, sodium: 9,  cup: 140 },
   "teff":              { kcal: 367, protein: 13.3, fat: 2.4,  carbs: 73.1, fiber: 8,    sugar: 1.8, sodium: 12, cup: 193 },
   "walnuts":           { kcal: 654, protein: 15.2, fat: 65.2, carbs: 13.7, fiber: 6.7,  sugar: 2.6, sodium: 2,  cup: 117 },
@@ -27,6 +29,33 @@ export const BAKE_LOSS = 0.12;
 // An ingredient with `oneOf` is a choice that changes week to week:
 // its nutrition is the average of the options (each at the given amount).
 export const BATCHES = [
+  {
+    date: "2026-12-05",
+    title: "Amaranth, buckwheat & black sesame",
+    note: "200 g of the grain flour comes from the sourdough starter.",
+    loaves: 4,
+    slicesPerLoaf: 14,
+    ingredients: [
+      { grams: 100, food: "psyllium husk" },
+      { grams: 250, food: "ground flax" },
+      { grams: 150, food: "hemp flour" },
+      { grams: 700, food: "amaranth flour" },
+      { grams: 900, food: "buckwheat flour" },
+      { grams: 2500, food: "water" },
+      { grams: 43, food: "salt" },
+      { grams: 60, food: "apple cider vinegar" },
+      { grams: 40, food: "brown sugar" },
+      { grams: 9, food: "instant yeast", shown: "1 tbsp" },
+      { cups: 4, food: "black sesame seeds" },
+    ],
+    healthy:
+      "Another strong everyday loaf. Swapping the rotating flours for amaranth and buckwheat (both pseudo-grains with complete-ish protein) " +
+      "and more than doubling the hemp gives it more protein than last batch, and the sugar is halved to 40 g. " +
+      "Fibre stays high from the psyllium, flax and seeds, and black sesame adds calcium, iron and magnesium.",
+    improve:
+      "Four cups of black sesame is about 575 g, so fat is now over 40% of the calories; it's good fat, but 2–3 cups would make a lighter slice. " +
+      "Sodium (~360 mg per 100 g) is fine but could come down a little by cutting the salt to about 38 g.",
+  },
   {
     date: "2026-11-22",
     title: "Seeded gluten-free sourdough",
