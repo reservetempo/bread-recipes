@@ -1,4 +1,4 @@
-# Bread testing
+# Recipe testing
 
 My weekly gluten-free seeded loaves, with the macros for each batch and a short note on how healthy it is.
 

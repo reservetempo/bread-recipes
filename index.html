@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bread testing</title>
+<title>Recipe testing</title>
 <style>
   :root {
     --bg: #ffffff; --ink: #202122; --muted: #54595d; --link: #3366cc;
@@ -77,10 +77,10 @@ function perSlice(b) {
 const crumbs = (...links) => `<div class="crumbs">${links.join(" ")}</div>`;
 
 function home() {
-  return `<h1>Bread testing</h1>
+  return `<h1>Recipe testing</h1>
     ${crumbs("<span>Home</span>")}
-    <p>A log of home-baked breads and their test batches, with the macros for one slice.</p>
-    <h2>Breads</h2>
+    <p>A log of recipes being tested and their batches, with the macros for one serving.</p>
+    <h2>Recipes</h2>
     <ul>${BREADS.map(br => {
       const n = BATCHES.filter(b => b.bread === br.id).length;
       return `<li><a href="#/${br.id}">${br.name}</a> <span class="meta">(${n} batch${n === 1 ? "" : "es"})</span></li>`;
@@ -90,7 +90,7 @@ function home() {
 function bread(br) {
   const batches = BATCHES.filter(b => b.bread === br.id);
   return `<h1>${br.name}</h1>
-    ${crumbs(`<a href="#/">Bread testing</a>`, `<span>${br.name}</span>`)}
+    ${crumbs(`<a href="#/">Recipe testing</a>`, `<span>${br.name}</span>`)}
     <p>${br.about}</p>
     <h2>Batches</h2>
     <ul>${batches.map(b => {
@@ -110,7 +110,7 @@ function batch(br, b) {
     return `<tr><td class="n">${amount}</td><td>${name}</td></tr>`;
   }).join("");
   return `<h1>${br.name}, ${longDate(b.date)}</h1>
-    ${crumbs(`<a href="#/">Bread testing</a>`, `<a href="#/${br.id}">${br.name}</a>`, `<span>${longDate(b.date)}</span>`)}
+    ${crumbs(`<a href="#/">Recipe testing</a>`, `<a href="#/${br.id}">${br.name}</a>`, `<span>${longDate(b.date)}</span>`)}
     <p><b>${b.title}</b>. ${b.loaves} loaves, each cut into ${b.slicesPerLoaf} slices.</p>
     <h2>One slice</h2>
     <table class="wikitable">
@@ -141,7 +141,7 @@ function render() {
   const br = BREADS.find(x => x.id === id);
   const b = br && BATCHES.find(x => x.bread === id && x.date === date);
   document.getElementById("page").innerHTML = b ? batch(br, b) : br ? bread(br) : home();
-  document.title = b ? `${br.name}, ${longDate(b.date)} – Bread testing` : br ? `${br.name} – Bread testing` : "Bread testing";
+  document.title = b ? `${br.name}, ${longDate(b.date)} – Recipe testing` : br ? `${br.name} – Recipe testing` : "Recipe testing";
   window.scrollTo(0, 0);
 }
 addEventListener("hashchange", render);
