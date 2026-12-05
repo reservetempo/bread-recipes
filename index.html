@@ -77,12 +77,12 @@ document.getElementById("batches").innerHTML = BATCHES.map(b => {
     dough += grams; KEYS.forEach(k => total[k] += n[k]);
     const amount = ing.shown || (ing.cups ? `${ing.cups} cups (~${fmt(grams)} g)` : `${fmt(grams)} g`);
     const name = ing.oneOf ? `${ing.label}<div class="opts">avg of ${ing.oneOf.join(", ")}</div>` : ing.food;
-    return `<tr><td class="n">${amount}</td><td>${name}</td><td class="n">${fmt(n.kcal)}</td><td class="n">${fmt(n.protein)}</td><td class="n">${fmt(n.fat)}</td><td class="n">${fmt(n.carbs)}</td><td class="n">${fmt(n.fiber)}</td></tr>`;
+    return `<tr><td class="n">${amount}</td><td>${name}</td></tr>`;
   }).join("");
   const baked = dough * (1 - BAKE_LOSS);
   const per = g => Object.fromEntries(KEYS.map(k => [k, total[k] * g / baked]));
   const slices = b.loaves * b.slicesPerLoaf, sliceG = baked / slices;
-  const p100 = per(100), slice = per(sliceG), loaf = per(baked / b.loaves);
+  const slice = per(sliceG);
   const e = { protein: total.protein * 4, fat: total.fat * 9, carbs: (total.carbs - total.fiber) * 4 };
   const eSum = e.protein + e.fat + e.carbs;
   const tile = (label, val, unit, color, d = 1) =>
@@ -92,14 +92,15 @@ document.getElementById("batches").innerHTML = BATCHES.map(b => {
     <h2>${b.title}</h2>
     <div class="foot">${b.note || ""} Dough ≈ ${fmt(dough / 1000, 1)} kg → ≈ ${fmt(baked / 1000, 1)} kg baked: ${b.loaves} loaves of ~${fmt(baked / b.loaves)} g, ${b.slicesPerLoaf} slices each (~${fmt(sliceG)} g a slice).</div>
 
-    <h3>Per 100 g of bread</h3>
+    <h3>Per slice (~${fmt(sliceG)} g)</h3>
     <div class="tiles">
-      ${tile("Calories", p100.kcal, "kcal", null, 0)}
-      ${tile("Protein", p100.protein, "g", "protein")}
-      ${tile("Fat", p100.fat, "g", "fat")}
-      ${tile("Carbs", p100.carbs, "g", "carbs")}
-      ${tile("Fibre", p100.fiber, "g", "fiber")}
-      ${tile("Sodium", p100.sodium, "mg", null, 0)}
+      ${tile("Calories", slice.kcal, "kcal", null, 0)}
+      ${tile("Protein", slice.protein, "g", "protein")}
+      ${tile("Fat", slice.fat, "g", "fat")}
+      ${tile("Carbs", slice.carbs, "g", "carbs")}
+      ${tile("Fibre", slice.fiber, "g", "fiber")}
+      ${tile("Sugar", slice.sugar, "g", null)}
+      ${tile("Sodium", slice.sodium, "mg", null, 0)}
     </div>
     <div class="bar">
       <div style="flex:${e.protein};background:var(--protein)"></div>
@@ -108,22 +109,15 @@ document.getElementById("batches").innerHTML = BATCHES.map(b => {
     </div>
     <div class="legend">Calories from protein ${fmt(100 * e.protein / eSum)}% · fat ${fmt(100 * e.fat / eSum)}% · net carbs ${fmt(100 * e.carbs / eSum)}%</div>
 
-    <h3>Per slice (~${fmt(sliceG)} g)</h3>
-    <div class="legend" style="font-size:14px;color:var(--ink)">${fmt(slice.kcal)} kcal · ${fmt(slice.protein, 1)} g protein · ${fmt(slice.fat, 1)} g fat · ${fmt(slice.carbs, 1)} g carbs · ${fmt(slice.fiber, 1)} g fibre · ${fmt(slice.sugar, 1)} g sugar · ${fmt(slice.sodium)} mg sodium</div>
-
-    <h3>Per loaf (~${fmt(baked / b.loaves)} g)</h3>
-    <div class="legend" style="font-size:14px;color:var(--ink)">${fmt(loaf.kcal)} kcal · ${fmt(loaf.protein)} g protein · ${fmt(loaf.fat)} g fat · ${fmt(loaf.carbs)} g carbs · ${fmt(loaf.fiber)} g fibre</div>
-
     <h3>How healthy it is</h3>
     <p class="verdict">${b.healthy}</p>
     <h3>What could be better</h3>
     <p class="verdict">${b.improve}</p>
 
-    <h3>Recipe &amp; whole-batch macros</h3>
+    <h3>Recipe</h3>
     <div class="scroll"><table>
-      <tr><th class="n">Amount</th><th>Ingredient</th><th class="n">kcal</th><th class="n">P g</th><th class="n">F g</th><th class="n">C g</th><th class="n">Fib g</th></tr>
+      <tr><th class="n">Amount</th><th>Ingredient</th></tr>
       ${rows}
-      <tr><th></th><th>Whole batch</th><th class="n">${fmt(total.kcal)}</th><th class="n">${fmt(total.protein)}</th><th class="n">${fmt(total.fat)}</th><th class="n">${fmt(total.carbs)}</th><th class="n">${fmt(total.fiber)}</th></tr>
     </table></div>
   </article>`;
 }).join("");

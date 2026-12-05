@@ -34,7 +34,7 @@ export const BATCHES = [
     title: "Amaranth, buckwheat & black sesame",
     note: "200 g of the grain flour comes from the sourdough starter.",
     loaves: 4,
-    slicesPerLoaf: 14,
+    slicesPerLoaf: 19,
     ingredients: [
       { grams: 100, food: "psyllium husk" },
       { grams: 250, food: "ground flax" },
@@ -54,7 +54,7 @@ export const BATCHES = [
       "Fibre stays high from the psyllium, flax and seeds, and black sesame adds calcium, iron and magnesium.",
     improve:
       "Four cups of black sesame is about 575 g, so fat is now over 40% of the calories; it's good fat, but 2–3 cups would make a lighter slice. " +
-      "Sodium (~360 mg per 100 g) is fine but could come down a little by cutting the salt to about 38 g.",
+      "Sodium (~225 mg a slice) is fine but could come down a little by cutting the salt to about 38 g.",
   },
   {
     date: "2026-11-22",
@@ -77,7 +77,7 @@ export const BATCHES = [
     healthy:
       "A very good everyday bread: about 2½× the fibre of white bread, no refined wheat, " +
       "and most of the fat is unsaturated, with a good dose of omega-3 from the ground flax (grinding is what makes it absorbable) and walnuts. " +
-      "Added sugar is under 2 g per 100 g and sodium is below most store loaves.",
+      "Added sugar is under 1.5 g a slice and sodium is below most store loaves.",
     improve:
       "Protein is only moderate, so lean the flour toward buckwheat (and the seeds toward pumpkin) rather than brown rice. " +
       "Doubling the hemp flour (it is about a third protein) would be the easiest protein boost. " +
