@@ -61,7 +61,7 @@ export const BATCHES = [
     title: "Seeded gluten-free sourdough",
     note: "200 g of the flour comes from the sourdough starter.",
     loaves: 4,
-    slicesPerLoaf: 14,
+    slicesPerLoaf: 19,
     ingredients: [
       { grams: 110, food: "psyllium husk" },
       { grams: 210, food: "ground flax" },
@@ -77,7 +77,7 @@ export const BATCHES = [
     healthy:
       "A very good everyday bread: about 2½× the fibre of white bread, no refined wheat, " +
       "and most of the fat is unsaturated, with a good dose of omega-3 from the ground flax (grinding is what makes it absorbable) and walnuts. " +
-      "Added sugar is under 1.5 g a slice and sodium is below most store loaves.",
+      "Added sugar is about 1 g a slice and sodium is below most store loaves.",
     improve:
       "Protein is only moderate, so lean the flour toward buckwheat (and the seeds toward pumpkin) rather than brown rice. " +
       "Doubling the hemp flour (it is about a third protein) would be the easiest protein boost. " +
