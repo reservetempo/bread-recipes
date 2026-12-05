@@ -23,7 +23,8 @@ export const FOODS = {
   "almonds":           { kcal: 579, protein: 21.2, fat: 49.9, carbs: 21.6, fiber: 12.5, sugar: 4.4, sodium: 1,  cup: 143 },
   "peanuts":           { kcal: 567, protein: 25.8, fat: 49.2, carbs: 16.1, fiber: 8.5,  sugar: 4.7, sodium: 18, cup: 146 },
   "rolled oats":       { kcal: 379, protein: 13.2, fat: 6.5,  carbs: 67.7, fiber: 10.1, sugar: 1,   sodium: 6,  cup: 81 },
-  "whey protein powder": { kcal: 400, protein: 80, fat: 5,    carbs: 10,   fiber: 0,    sugar: 5,   sodium: 300, cup: 90 },
+  // Garden of Life Raw Organic Protein, unflavoured (label: 28 g scoop = 110 kcal, 22 g protein, 2.5 g fat, 2 g carbs, 1 g fibre, 0 g sugar, 150 mg sodium).
+  "plant protein powder": { kcal: 393, protein: 78.6, fat: 8.9, carbs: 7.1, fiber: 3.6, sugar: 0,  sodium: 536, cup: 90 },
   "cocoa powder":      { kcal: 228, protein: 19.6, fat: 13.7, carbs: 57.9, fiber: 37,   sugar: 1.8, sodium: 21, cup: 86 },
   "chia seeds":        { kcal: 486, protein: 16.5, fat: 30.7, carbs: 42.1, fiber: 34.4, sugar: 0,   sodium: 16 },
   "walnuts":           { kcal: 654, protein: 15.2, fat: 65.2, carbs: 13.7, fiber: 6.7,  sugar: 2.6, sodium: 2,  cup: 117 },
@@ -48,7 +49,7 @@ export const BATCHES = [
     date: "2026-12-05",
     recipe: "snack-bar",
     title: "Date, nut & cocoa bars",
-    note: "The ¼ cup of chocolate chips in the recipe was skipped. The chia and salt weren't measured: about 2 tbsp of chia and a pinch of salt are assumed. The protein powder is assumed to be whey.",
+    note: "The ¼ cup of chocolate chips in the recipe was skipped. The chia and salt weren't measured: about 2 tbsp of chia and a pinch of salt are assumed. The protein powder is Garden of Life Raw Organic Protein (unflavoured); ½ cup is taken as about 45 g, a little over 1½ scoops.",
     makes: "1 pan",
     pieces: 15,
     ingredients: [
@@ -57,15 +58,15 @@ export const BATCHES = [
       { cups: 0.75, food: "peanuts", shown: "¾ cup (~110 g)" },
       { cups: 0.25, food: "pumpkin seeds", shown: "¼ cup (~32 g)" },
       { cups: 0.5, food: "rolled oats", shown: "½ cup (~41 g)" },
-      { cups: 0.5, food: "whey protein powder", shown: "½ cup (~45 g)" },
+      { cups: 0.5, food: "plant protein powder", shown: "½ cup (~45 g)" },
       { cups: 0.5, food: "cocoa powder", shown: "½ cup (~43 g)" },
       { grams: 24, food: "chia seeds", shown: "~2 tbsp" },
       { grams: 1, food: "salt", shown: "a pinch" },
     ],
     suggestions: [
       { goal: "More protein", items: [
-        "Use 1 cup of protein powder instead of ½ cup: about 11.3 g protein a piece instead of 8.9 g.",
-        "Swap the oats for ½ cup of hemp hearts: about 1.3 g more protein a piece, and slightly fewer carbs.",
+        "Use 1 cup of protein powder instead of ½ cup: about 11.2 g protein a piece instead of 8.8 g.",
+        "Swap the oats for ½ cup of hemp hearts: about 1.4 g more protein a piece, and slightly fewer carbs.",
       ] },
       { goal: "Fewer carbs", items: [
         "Use ¾ lb (340 g) of dates instead of 1 lb: about 25 g carbs a piece instead of 30 g. If it gets crumbly, add a spoon of nut butter or a splash of water.",
@@ -77,7 +78,7 @@ export const BATCHES = [
         "Use unsalted raw or dry-roasted nuts and keep the salt to a pinch.",
       ] },
       { goal: "All together", items: [
-        "¾ lb dates, 1 cup protein powder and hemp hearts instead of oats: about 240 kcal, 12.4 g protein, 24 g carbs and 15.6 g sugar a piece.",
+        "¾ lb dates, 1 cup protein powder and hemp hearts instead of oats: about 240 kcal, 12.3 g protein, 24 g carbs and 15.3 g sugar a piece.",
       ] },
     ],
   },
