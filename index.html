@@ -35,7 +35,6 @@
   .wikitable th { background: var(--head); text-align: center; }
   .wikitable td.n { text-align: right; font-variant-numeric: tabular-nums; }
   .wikitable th[scope="row"] { text-align: left; font-weight: 600; }
-  h3 { font-size: 1.05rem; margin: 16px 0 4px; }
   .scroll { overflow-x: auto; }
   .notes { font-size: 13px; color: var(--muted); }
   .notes li { margin: 2px 0; }
@@ -137,7 +136,8 @@ function batch(br, b) {
       ${rows}
     </table></div>
     ${b.suggestions ? `<h2>Suggested changes</h2>
-      ${b.suggestions.map(sg => `<h3>${sg.goal}</h3><ul>${sg.items.map(i => `<li>${i}</li>`).join("")}</ul>`).join("")}` : ""}
+      ${b.concern ? `<p>${b.concern}</p>` : ""}
+      <ul>${b.suggestions.slice(0, 3).map(i => `<li>${i}</li>`).join("")}</ul>` : ""}
     <h2>Notes</h2>
     <ol class="notes">
       <li id="n1">Nutrition from USDA FoodData Central. ${br.bakeLoss ? `The ${br.unit} weight assumes ${br.bakeLoss * 100}% of the dough's weight is lost in the oven.` : ""}

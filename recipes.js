@@ -41,7 +41,7 @@ export const RECIPES = [
 
 // One entry per batch, newest first. `recipe` is the id of the recipe in RECIPES.
 // Servings: `loaves` × `slicesPerLoaf`, or `pieces`.
-// `suggestions` is an optional list of { goal, items } shown after the recipe.
+// `concern` (one sentence on what is least healthy) and `suggestions` (up to three short changes) are optional.
 // An ingredient with `oneOf` is a choice that changes week to week:
 // its nutrition is the average of the options (each at the given amount).
 export const BATCHES = [
@@ -63,24 +63,8 @@ export const BATCHES = [
       { grams: 24, food: "chia seeds", shown: "~2 tbsp" },
       { grams: 1, food: "salt", shown: "a pinch" },
     ],
-    suggestions: [
-      { goal: "More protein", items: [
-        "Use 1 cup of protein powder instead of ½ cup: about 11.2 g protein a piece instead of 8.8 g.",
-        "Swap the oats for ½ cup of hemp hearts: about 1.4 g more protein a piece, and slightly fewer carbs.",
-      ] },
-      { goal: "Fewer carbs", items: [
-        "Use ¾ lb (340 g) of dates instead of 1 lb: about 25 g carbs a piece instead of 30 g. If it gets crumbly, add a spoon of nut butter or a splash of water.",
-        "Leave out the oats: about 2 g fewer carbs a piece.",
-      ] },
-      { goal: "General health", items: [
-        "The dates are almost all of the sugar (20 g a piece), so cutting them to ¾ lb brings it down to about 15 g.",
-        "Raise the chia to 3–4 tbsp for more fibre and omega-3.",
-        "Use unsalted raw or dry-roasted nuts and keep the salt to a pinch.",
-      ] },
-      { goal: "All together", items: [
-        "¾ lb dates, 1 cup protein powder and hemp hearts instead of oats: about 240 kcal, 12.3 g protein, 24 g carbs and 15.3 g sugar a piece.",
-      ] },
-    ],
+    concern: "High in sugar (about 20 g a piece, nearly all from the dates) and in carbs.",
+    suggestions: ["¾ lb (340 g) dates", "2 tbsp peanut butter, to hold it together", "½ cup hemp hearts instead of the oats"],
   },
   {
     date: "2026-12-05",
@@ -102,13 +86,8 @@ export const BATCHES = [
       { grams: 9, food: "instant yeast", shown: "1 tbsp" },
       { cups: 4, food: "black sesame seeds" },
     ],
-    healthy:
-      "Another strong everyday loaf. Swapping the rotating flours for amaranth and buckwheat (both pseudo-grains with complete-ish protein) " +
-      "and more than doubling the hemp gives it more protein than last batch, and the sugar is halved to 40 g. " +
-      "Fibre stays high from the psyllium, flax and seeds, and black sesame adds calcium, iron and magnesium.",
-    improve:
-      "Four cups of black sesame is about 575 g, so fat is now over 40% of the calories; it's good fat, but 2–3 cups would make a lighter slice. " +
-      "Sodium (~225 mg a slice) is fine but could come down a little by cutting the salt to about 38 g.",
+    concern: "High in fat from the 4 cups of sesame, and a little salty.",
+    suggestions: ["2–3 cups black sesame", "38 g salt"],
   },
   {
     date: "2026-11-22",
@@ -129,13 +108,7 @@ export const BATCHES = [
       { cups: 6, label: "seeds", oneOf: ["pumpkin seeds", "sesame seeds", "sunflower seeds", "teff", "walnuts"] },
       { grams: 9, food: "instant yeast", shown: "1 tbsp" },
     ],
-    healthy:
-      "A very good everyday bread: about 2½× the fibre of white bread, no refined wheat, " +
-      "and most of the fat is unsaturated, with a good dose of omega-3 from the ground flax (grinding is what makes it absorbable) and walnuts. " +
-      "Added sugar is about 1 g a slice and sodium is below most store loaves.",
-    improve:
-      "Protein is only moderate, so lean the flour toward buckwheat (and the seeds toward pumpkin) rather than brown rice. " +
-      "Doubling the hemp flour (it is about a third protein) would be the easiest protein boost. " +
-      "The brown sugar could be halved; the sourdough and yeast don't need 80 g.",
+    concern: "Protein is only moderate, and there's more sugar than it needs.",
+    suggestions: ["120 g hemp flour", "40 g brown sugar", "More buckwheat flour, less brown rice flour"],
   },
 ];
