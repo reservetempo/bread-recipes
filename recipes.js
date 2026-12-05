@@ -4,7 +4,7 @@
 export const FOODS = {
   "psyllium husk":     { kcal: 350, protein: 2,    fat: 0.5,  carbs: 85,   fiber: 80,   sugar: 0,   sodium: 50 },
   "ground flax":         { kcal: 534, protein: 18.3, fat: 42.2, carbs: 28.9, fiber: 27.3, sugar: 1.6, sodium: 30 },
-  "hemp flour":        { kcal: 350, protein: 33,   fat: 11,   carbs: 35,   fiber: 30,   sugar: 2,   sodium: 10 },
+  "hemp flour":        { kcal: 350, protein: 33,   fat: 11,   carbs: 35,   fiber: 30,   sugar: 2,   sodium: 10, cup: 120 },
   "amaranth flour":    { kcal: 371, protein: 13.6, fat: 7,    carbs: 65.3, fiber: 6.7,  sugar: 1.7, sodium: 4 },
   "buckwheat flour":   { kcal: 335, protein: 12.6, fat: 3.1,  carbs: 70.6, fiber: 10,   sugar: 2.6, sodium: 11 },
   "sorghum flour":     { kcal: 359, protein: 8.4,  fat: 3.3,  carbs: 76.6, fiber: 6.6,  sugar: 1.9, sodium: 3 },
@@ -27,6 +27,14 @@ export const FOODS = {
   "plant protein powder": { kcal: 393, protein: 78.6, fat: 8.9, carbs: 7.1, fiber: 3.6, sugar: 0,  sodium: 536, cup: 90 },
   "cocoa powder":      { kcal: 228, protein: 19.6, fat: 13.7, carbs: 57.9, fiber: 37,   sugar: 1.8, sodium: 21, cup: 86 },
   "chia seeds":        { kcal: 486, protein: 16.5, fat: 30.7, carbs: 42.1, fiber: 34.4, sugar: 0,   sodium: 16 },
+  "almond flour":      { kcal: 571, protein: 21.4, fat: 50,   carbs: 21.4, fiber: 10.7, sugar: 3.6, sodium: 0,  cup: 96 },
+  "plain Greek yogurt": { kcal: 59, protein: 10.3, fat: 0.4,  carbs: 3.6,  fiber: 0,    sugar: 3.2, sodium: 36, cup: 245 },
+  "eggs":              { kcal: 143, protein: 12.6, fat: 9.5,  carbs: 0.7,  fiber: 0,    sugar: 0.4, sodium: 142 },
+  "frozen mixed berries": { kcal: 50, protein: 0.7, fat: 0.3, carbs: 12,   fiber: 2.5,  sugar: 8,   sodium: 1,  cup: 140 },
+  "baking powder":     { kcal: 53,  protein: 0,    fat: 0,    carbs: 28,   fiber: 0.2,  sugar: 0,   sodium: 10600 },
+  "baking soda":       { kcal: 0,   protein: 0,    fat: 0,    carbs: 0,    fiber: 0,    sugar: 0,   sodium: 27360 },
+  "cinnamon":          { kcal: 247, protein: 4,    fat: 1.2,  carbs: 80.6, fiber: 53.1, sugar: 2.2, sodium: 10 },
+  "vanilla extract":   { kcal: 288, protein: 0.1,  fat: 0.1,  carbs: 12.7, fiber: 0,    sugar: 12.7, sodium: 9 },
   "walnuts":           { kcal: 654, protein: 15.2, fat: 65.2, carbs: 13.7, fiber: 6.7,  sugar: 2.6, sodium: 2,  cup: 117 },
 };
 
@@ -37,6 +45,8 @@ export const RECIPES = [
     about: "A gluten-free sourdough loaf of psyllium, flax, hemp and pseudo-grain flours, packed with seeds." },
   { id: "snack-bar", name: "Snack bar", unit: "piece", bakeLoss: 0,
     about: "A no-bake date and nut bar in the style of an RXBAR, with protein powder and cocoa." },
+  { id: "baked-oatmeal", name: "Baked oatmeal", unit: "piece", bakeLoss: 0.1,
+    about: "A high-protein baked oatmeal with almond and hemp flour, eggs, Greek yogurt and berries. Baked at 375 °F for 30–40 minutes." },
 ];
 
 // One entry per batch, newest first. `recipe` is the id of the recipe in RECIPES.
@@ -45,6 +55,30 @@ export const RECIPES = [
 // An ingredient with `oneOf` is a choice that changes week to week:
 // its nutrition is the average of the options (each at the given amount).
 export const BATCHES = [
+  {
+    date: "2026-12-05",
+    recipe: "baked-oatmeal",
+    title: "Greek yogurt, no syrup",
+    note: "Changed from the first version: no maple syrup (was ¼ cup), Greek yogurt instead of 1¼ cups buttermilk, ½ cup hemp flour (was ¼) and 4 eggs (was 3). Bake at 375 °F for 30–40 minutes. The berries are taken as unsweetened mixed berries, and the yogurt as plain 0%.",
+    makes: "1 pan",
+    pieces: 6,
+    ingredients: [
+      { cups: 1, food: "rolled oats" },
+      { cups: 0.75, food: "almond flour", shown: "¾ cup (~72 g)" },
+      { cups: 0.5, food: "hemp flour", shown: "½ cup (~60 g)" },
+      { grams: 14, food: "ground flax", shown: "2 tbsp" },
+      { grams: 4.6, food: "baking powder", shown: "1 tsp" },
+      { grams: 2.3, food: "baking soda", shown: "½ tsp" },
+      { grams: 3, food: "salt", shown: "½ tsp" },
+      { grams: 2.6, food: "cinnamon", shown: "1 tsp" },
+      { cups: 1, food: "plain Greek yogurt" },
+      { grams: 200, food: "eggs", shown: "4 large (~200 g)" },
+      { grams: 4.2, food: "vanilla extract", shown: "1 tsp" },
+      { cups: 1.5, food: "frozen mixed berries", shown: "1½ cups (~210 g)" },
+    ],
+    concern: "Fairly salty for a breakfast (about 445 mg sodium a piece), mostly from the salt, baking soda and baking powder.",
+    suggestions: ["¼ tsp salt", "1 scoop (28 g) protein powder, for about 3.7 g more protein a piece"],
+  },
   {
     date: "2026-12-05",
     recipe: "snack-bar",
