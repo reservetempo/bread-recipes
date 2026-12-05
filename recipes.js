@@ -35,6 +35,11 @@ export const FOODS = {
   "baking soda":       { kcal: 0,   protein: 0,    fat: 0,    carbs: 0,    fiber: 0,    sugar: 0,   sodium: 27360 },
   "cinnamon":          { kcal: 247, protein: 4,    fat: 1.2,  carbs: 80.6, fiber: 53.1, sugar: 2.2, sodium: 10 },
   "vanilla extract":   { kcal: 288, protein: 0.1,  fat: 0.1,  carbs: 12.7, fiber: 0,    sugar: 12.7, sodium: 9 },
+  "jasmine rice (dry)": { kcal: 365, protein: 7.1, fat: 0.7,  carbs: 80,   fiber: 1.3,  sugar: 0.1, sodium: 5,  cup: 185 },
+  "firm tofu":         { kcal: 144, protein: 17.3, fat: 8.7,  carbs: 2.8,  fiber: 2.3,  sugar: 0.6, sodium: 14 },
+  "sauerkraut":        { kcal: 19,  protein: 0.9,  fat: 0.1,  carbs: 4.3,  fiber: 2.9,  sugar: 1.8, sodium: 661, cup: 142 },
+  "frozen peas and carrots": { kcal: 53, protein: 3.4, fat: 0.4, carbs: 10, fiber: 3.4, sugar: 3.5, sodium: 68, cup: 134 },
+  "cooking oil":       { kcal: 884, protein: 0,    fat: 100,  carbs: 0,    fiber: 0,    sugar: 0,   sodium: 0 },
   "walnuts":           { kcal: 654, protein: 15.2, fat: 65.2, carbs: 13.7, fiber: 6.7,  sugar: 2.6, sodium: 2,  cup: 117 },
 };
 
@@ -45,6 +50,8 @@ export const RECIPES = [
     about: "A gluten-free sourdough loaf of psyllium, flax, hemp and pseudo-grain flours, packed with seeds." },
   { id: "snack-bar", name: "Snack bar", unit: "piece", bakeLoss: 0,
     about: "A no-bake date and nut bar in the style of an RXBAR, with protein powder and cocoa." },
+  { id: "fried-rice", name: "Fried rice", unit: "portion", bakeLoss: 0,
+    about: "Jasmine rice fried with tofu, eggs, sauerkraut and peas and carrots." },
   { id: "baked-oatmeal", name: "Baked oatmeal", unit: "piece", bakeLoss: 0.1,
     about: "A high-protein baked oatmeal with almond and hemp flour, eggs, Greek yogurt and berries. Baked at 375 °F for 30–40 minutes." },
 ];
@@ -55,6 +62,26 @@ export const RECIPES = [
 // An ingredient with `oneOf` is a choice that changes week to week:
 // its nutrition is the average of the options (each at the given amount).
 export const BATCHES = [
+  {
+    date: "2026-12-05",
+    recipe: "fried-rice",
+    title: "Tofu, egg & sauerkraut",
+    note: "The amounts are the usual ones, not measured. The rice is taken as measured dry (about 9 cups cooked), and each tofu block as 454 g (1 lb) of firm tofu; with 350 g blocks each portion has about 4.5 g less protein. Soy sauce isn't counted: each tablespoon adds about 900 mg sodium to the batch.",
+    makes: "1 pot",
+    split: "divided",
+    pieces: 8,
+    ingredients: [
+      { cups: 3, food: "jasmine rice (dry)", shown: "3 cups (~555 g)" },
+      { grams: 1110, food: "water", shown: "~4½ cups, absorbed by the rice" },
+      { grams: 908, food: "firm tofu", shown: "2 blocks (~908 g)" },
+      { cups: 1, food: "sauerkraut" },
+      { cups: 2, food: "frozen peas and carrots" },
+      { grams: 100, food: "eggs", shown: "2 large (~100 g)" },
+      { grams: 54, food: "cooking oil", shown: "4 tbsp" },
+    ],
+    concern: "Mostly white rice, so it's high in carbs and fairly low in fibre for a main meal.",
+    suggestions: ["2 cups rice and a third block of tofu", "4 eggs", "2 more cups of vegetables (broccoli, cabbage or greens)"],
+  },
   {
     date: "2026-12-05",
     recipe: "baked-oatmeal",

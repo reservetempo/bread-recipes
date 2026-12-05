@@ -66,7 +66,7 @@ function line(ing) {
 const servings = b => b.pieces ?? b.loaves * b.slicesPerLoaf;
 const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
 const makes = (r, b) => b.pieces
-  ? `${b.makes ? b.makes + ", cut into " : ""}${plural(b.pieces, r.unit)}`
+  ? `${b.makes ? `${b.makes}, ${b.split || "cut"} into ` : ""}${plural(b.pieces, r.unit)}`
   : `${b.loaves} loaves, each cut into ${plural(b.slicesPerLoaf, r.unit)}`;
 
 // Macros for one serving of a batch, and the serving's weight.
