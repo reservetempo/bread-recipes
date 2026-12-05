@@ -35,6 +35,7 @@
   .wikitable th { background: var(--head); text-align: center; }
   .wikitable td.n { text-align: right; font-variant-numeric: tabular-nums; }
   .wikitable th[scope="row"] { text-align: left; font-weight: 600; }
+  h3 { font-size: 1.05rem; margin: 16px 0 4px; }
   .scroll { overflow-x: auto; }
   .notes { font-size: 13px; color: var(--muted); }
   .notes li { margin: 2px 0; }
@@ -44,7 +45,7 @@
 <body>
 <main id="page"></main>
 <script type="module">
-import { FOODS, BREADS, BATCHES, BAKE_LOSS } from "./recipes.js";
+import { FOODS, RECIPES, BATCHES } from "./recipes.js";
 const KEYS = ["kcal", "protein", "fat", "carbs", "fiber", "sugar", "sodium"];
 const fmt = (x, d = 0) => x.toLocaleString("en", { maximumFractionDigits: d, minimumFractionDigits: d });
 const longDate = d => new Date(d + "T12:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
@@ -62,16 +63,23 @@ function line(ing) {
   return { grams, n };
 }
 
-// Macros for one slice of a batch, and the slice's weight.
-function perSlice(b) {
+// Number of servings in a batch, and a phrase for what the batch makes.
+const servings = b => b.pieces ?? b.loaves * b.slicesPerLoaf;
+const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+const makes = (r, b) => b.pieces
+  ? `${b.makes ? b.makes + ", cut into " : ""}${plural(b.pieces, r.unit)}`
+  : `${b.loaves} loaves, each cut into ${plural(b.slicesPerLoaf, r.unit)}`;
+
+// Macros for one serving of a batch, and the serving's weight.
+function perServing(r, b) {
   const total = Object.fromEntries(KEYS.map(k => [k, 0])); let dough = 0;
   for (const ing of b.ingredients) {
     const { grams, n } = line(ing);
     dough += grams; KEYS.forEach(k => total[k] += n[k]);
   }
-  const slices = b.loaves * b.slicesPerLoaf;
-  const slice = Object.fromEntries(KEYS.map(k => [k, total[k] / slices]));
-  return { slice, grams: dough * (1 - BAKE_LOSS) / slices };
+  const n = servings(b);
+  const one = Object.fromEntries(KEYS.map(k => [k, total[k] / n]));
+  return { one, grams: dough * (1 - r.bakeLoss) / n };
 }
 
 const crumbs = (...links) => `<div class="crumbs">${links.join(" ")}</div>`;
@@ -81,56 +89,58 @@ function home() {
     ${crumbs("<span>Home</span>")}
     <p>A log of recipes being tested and their batches, with the macros for one serving.</p>
     <h2>Recipes</h2>
-    <ul>${BREADS.map(br => {
-      const n = BATCHES.filter(b => b.bread === br.id).length;
+    <ul>${RECIPES.map(br => {
+      const n = BATCHES.filter(b => b.recipe === br.id).length;
       return `<li><a href="#/${br.id}">${br.name}</a> <span class="meta">(${n} batch${n === 1 ? "" : "es"})</span></li>`;
     }).join("")}</ul>`;
 }
 
 function bread(br) {
-  const batches = BATCHES.filter(b => b.bread === br.id);
+  const batches = BATCHES.filter(b => b.recipe === br.id);
   return `<h1>${br.name}</h1>
     ${crumbs(`<a href="#/">Recipe testing</a>`, `<span>${br.name}</span>`)}
     <p>${br.about}</p>
     <h2>Batches</h2>
     <ul>${batches.map(b => {
-      const { slice } = perSlice(b);
-      return `<li><a href="#/${br.id}/${b.date}">${longDate(b.date)}</a> — ${fmt(slice.protein, 1)} g protein, ${fmt(slice.carbs, 1)} g carbs, ${fmt(slice.kcal)} kcal <span class="meta">per slice</span></li>`;
+      const { one } = perServing(br, b);
+      return `<li><a href="#/${br.id}/${b.date}">${longDate(b.date)}</a> — ${fmt(one.protein, 1)} g protein, ${fmt(one.carbs, 1)} g carbs, ${fmt(one.kcal)} kcal <span class="meta">per ${br.unit}</span></li>`;
     }).join("")}</ul>`;
 }
 
 function batch(br, b) {
-  const { slice, grams } = perSlice(b);
+  const { one, grams } = perServing(br, b);
   const row = (label, val, unit, d = 1) =>
     `<tr><th scope="row">${label}</th><td class="n">${fmt(val, d)} ${unit}</td></tr>`;
   const rows = b.ingredients.map(ing => {
     const { grams } = line(ing);
-    const amount = ing.shown || (ing.cups ? `${ing.cups} cups (~${fmt(grams)} g)` : `${fmt(grams)} g`);
+    const amount = ing.shown || (ing.cups ? `${ing.cups} cup${ing.cups === 1 ? "" : "s"} (~${fmt(grams)} g)` : `${fmt(grams)} g`);
     const name = ing.oneOf ? `${ing.label} <span class="meta">(any of ${ing.oneOf.join(", ")})</span>` : ing.food;
     return `<tr><td class="n">${amount}</td><td>${name}</td></tr>`;
   }).join("");
   return `<h1>${br.name}, ${longDate(b.date)}</h1>
     ${crumbs(`<a href="#/">Recipe testing</a>`, `<a href="#/${br.id}">${br.name}</a>`, `<span>${longDate(b.date)}</span>`)}
-    <p><b>${b.title}</b>. ${b.loaves} loaves, each cut into ${b.slicesPerLoaf} slices.</p>
-    <h2>One slice</h2>
+    <p><b>${b.title}</b>. ${makes(br, b)}.</p>
+    <h2>One ${br.unit}</h2>
     <table class="wikitable">
-      <tr><th colspan="2">1 slice (~${fmt(grams)} g)<sup><a href="#n1">[1]</a></sup></th></tr>
-      ${row("Calories", slice.kcal, "kcal", 0)}
-      ${row("Protein", slice.protein, "g")}
-      ${row("Fat", slice.fat, "g")}
-      ${row("Carbohydrates", slice.carbs, "g")}
-      ${row("Fibre", slice.fiber, "g")}
-      ${row("Sugar", slice.sugar, "g")}
-      ${row("Sodium", slice.sodium, "mg", 0)}
+      <tr><th colspan="2">1 ${br.unit} (~${fmt(grams)} g)<sup><a href="#n1">[1]</a></sup></th></tr>
+      ${row("Calories", one.kcal, "kcal", 0)}
+      ${row("Protein", one.protein, "g")}
+      ${row("Fat", one.fat, "g")}
+      ${row("Carbohydrates", one.carbs, "g")}
+      ${row("Fibre", one.fiber, "g")}
+      ${row("Sugar", one.sugar, "g")}
+      ${row("Sodium", one.sodium, "mg", 0)}
     </table>
-    <h2>Recipe (${b.loaves} loaves)</h2>
+    <h2>Recipe (${b.pieces ? plural(b.pieces, br.unit) : b.loaves + " loaves"})</h2>
     <div class="scroll"><table class="wikitable">
       <tr><th>Amount</th><th>Ingredient</th></tr>
       ${rows}
     </table></div>
+    ${b.suggestions ? `<h2>Suggested changes</h2>
+      ${b.suggestions.map(sg => `<h3>${sg.goal}</h3><ul>${sg.items.map(i => `<li>${i}</li>`).join("")}</ul>`).join("")}` : ""}
     <h2>Notes</h2>
     <ol class="notes">
-      <li id="n1">Nutrition from USDA FoodData Central. Slice weight assumes ${BAKE_LOSS * 100}% of the dough's weight is lost in the oven.
+      <li id="n1">Nutrition from USDA FoodData Central. ${br.bakeLoss ? `The ${br.unit} weight assumes ${br.bakeLoss * 100}% of the dough's weight is lost in the oven.` : ""}
         Where an ingredient can be one of several, the numbers are the average of the options.</li>
       ${b.note ? `<li>${b.note}</li>` : ""}
     </ol>`;
@@ -138,8 +148,8 @@ function batch(br, b) {
 
 function render() {
   const [id, date] = location.hash.replace(/^#\/?/, "").split("/");
-  const br = BREADS.find(x => x.id === id);
-  const b = br && BATCHES.find(x => x.bread === id && x.date === date);
+  const br = RECIPES.find(x => x.id === id);
+  const b = br && BATCHES.find(x => x.recipe === id && x.date === date);
   document.getElementById("page").innerHTML = b ? batch(br, b) : br ? bread(br) : home();
   document.title = b ? `${br.name}, ${longDate(b.date)} – Recipe testing` : br ? `${br.name} – Recipe testing` : "Recipe testing";
   window.scrollTo(0, 0);
