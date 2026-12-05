@@ -25,12 +25,18 @@ export const FOODS = {
 // Weight lost in the oven, used to estimate the baked weight.
 export const BAKE_LOSS = 0.12;
 
-// One entry per batch, newest first.
+// The kinds of bread being tested, in the order they are listed.
+export const BREADS = [
+  { id: "seedy-loaf", name: "Seedy loaf", about: "A gluten-free sourdough loaf of psyllium, flax, hemp and pseudo-grain flours, packed with seeds." },
+];
+
+// One entry per batch, newest first. `bread` is the id of the bread in BREADS.
 // An ingredient with `oneOf` is a choice that changes week to week:
 // its nutrition is the average of the options (each at the given amount).
 export const BATCHES = [
   {
     date: "2026-12-05",
+    bread: "seedy-loaf",
     title: "Amaranth, buckwheat & black sesame",
     note: "200 g of the grain flour comes from the sourdough starter.",
     loaves: 4,
@@ -58,6 +64,7 @@ export const BATCHES = [
   },
   {
     date: "2026-11-22",
+    bread: "seedy-loaf",
     title: "Seeded gluten-free sourdough",
     note: "200 g of the flour comes from the sourdough starter.",
     loaves: 4,
