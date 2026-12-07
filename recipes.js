@@ -46,6 +46,7 @@ export const FOODS = {
   "sauerkraut":        { kcal: 19,  protein: 0.9,  fat: 0.1,  carbs: 4.3,  fiber: 2.9,  sugar: 1.8, sodium: 661, cup: 142 },
   "frozen peas and carrots": { kcal: 53, protein: 3.4, fat: 0.4, carbs: 10, fiber: 3.4, sugar: 3.5, sodium: 68, cup: 134 },
   "cooking oil":       { kcal: 884, protein: 0,    fat: 100,  carbs: 0,    fiber: 0,    sugar: 0,   sodium: 0 },
+  "olive oil":         { kcal: 884, protein: 0,    fat: 100,  carbs: 0,    fiber: 0,    sugar: 0,   sodium: 2 },
   "walnuts":           { kcal: 654, protein: 15.2, fat: 65.2, carbs: 13.7, fiber: 6.7,  sugar: 2.6, sodium: 2,  cup: 117 },
 };
 
@@ -176,5 +177,28 @@ export const BATCHES = [
     ],
     concern: "Protein is only moderate, and there's more sugar than it needs.",
     suggestions: ["120 g hemp flour", "40 g brown sugar", "More buckwheat flour, less brown rice flour"],
+  },
+];
+
+// Meals eaten regularly, for the Meal macros page. `times`: how many times a day the meal is eaten.
+// An item is either `servings` of a recipe (from that recipe's newest batch) or `grams` of a food in FOODS.
+export const MEALS = [
+  {
+    id: "toast-eggs",
+    name: "Toast, eggs & olive oil",
+    times: 2,
+    items: [
+      { recipe: "seedy-loaf", servings: 2 },
+      { grams: 100, food: "eggs", shown: "2 large (~100 g)" },
+      { grams: 27, food: "olive oil", shown: "2 tbsp (27 g)" },
+    ],
+  },
+  {
+    id: "baked-oatmeal",
+    name: "Baked oatmeal",
+    times: 1,
+    items: [
+      { recipe: "baked-oatmeal", servings: 1, shown: "1 square" },
+    ],
   },
 ];

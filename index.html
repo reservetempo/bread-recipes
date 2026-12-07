@@ -35,6 +35,7 @@
   .wikitable th { background: var(--head); text-align: center; }
   .wikitable td.n { text-align: right; font-variant-numeric: tabular-nums; }
   .wikitable th[scope="row"] { text-align: left; font-weight: 600; }
+  .wikitable tr.total td { font-weight: 600; }
   .scroll { overflow-x: auto; }
   .notes { font-size: 13px; color: var(--muted); }
   .notes li { margin: 2px 0; }
@@ -44,7 +45,7 @@
 <body>
 <main id="page"></main>
 <script type="module">
-import { FOODS, RECIPES, BATCHES } from "./recipes.js";
+import { FOODS, RECIPES, BATCHES, MEALS } from "./recipes.js";
 const KEYS = ["kcal", "protein", "fat", "carbs", "fiber", "sugar", "sodium"];
 const fmt = (x, d = 0) => x.toLocaleString("en", { maximumFractionDigits: d, minimumFractionDigits: d });
 const longDate = d => new Date(d + "T12:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
@@ -91,7 +92,63 @@ function home() {
     <ul>${RECIPES.map(br => {
       const n = BATCHES.filter(b => b.recipe === br.id).length;
       return `<li><a href="#/${br.id}">${br.name}</a> <span class="meta">(${n} batch${n === 1 ? "" : "es"})</span></li>`;
+    }).join("")}</ul>
+    <h2>Meal macros</h2>
+    <p><a href="#/meal-macros">Meal macros</a>: the macros of meals I eat regularly, and what they add up to in a day.</p>
+    <ul>${MEALS.map(m => {
+      const one = mealTotal(m);
+      return `<li>${m.name} — ${fmt(one.protein, 1)} g protein, ${fmt(one.carbs, 1)} g carbs, ${fmt(one.kcal)} kcal <span class="meta">per meal, ${m.times}× a day</span></li>`;
     }).join("")}</ul>`;
+}
+
+// One item of a meal: servings of a recipe's newest batch, or grams of a food.
+function mealItem(it) {
+  if (it.recipe) {
+    const r = RECIPES.find(x => x.id === it.recipe);
+    const b = BATCHES.find(x => x.recipe === it.recipe);
+    const { one } = perServing(r, b);
+    return {
+      name: `<a href="#/${r.id}/${b.date}">${r.name}</a> <span class="meta">(${b.title}, ${longDate(b.date)})</span>`,
+      amount: it.shown || plural(it.servings, r.unit),
+      n: scale(one, it.servings),
+    };
+  }
+  const { grams, n } = line(it);
+  return { name: it.food, amount: it.shown || `${fmt(grams)} g`, n };
+}
+const scale = (n, x) => Object.fromEntries(KEYS.map(k => [k, n[k] * x]));
+const sum = list => Object.fromEntries(KEYS.map(k => [k, list.reduce((s, n) => s + n[k], 0)]));
+const mealTotal = m => sum(m.items.map(it => mealItem(it).n));
+
+const MACRO_HEAD = ["kcal", "Protein (g)", "Fat (g)", "Carbs (g)", "Fibre (g)", "Sugar (g)", "Sodium (mg)"]
+  .map(h => `<th>${h}</th>`).join("");
+const macroCells = n => KEYS.map(k =>
+  `<td class="n">${fmt(n[k], k === "kcal" || k === "sodium" ? 0 : 1)}</td>`).join("");
+
+function meals() {
+  const all = MEALS.map(m => ({ m, items: m.items.map(mealItem), one: mealTotal(m) }));
+  const day = sum(all.map(a => scale(a.one, a.m.times)));
+  return `<h1>Meal macros</h1>
+    ${crumbs(`<a href="#/">Recipe testing</a>`, `<span>Meal macros</span>`)}
+    <p>Meals I eat regularly, made from the recipes here and other foods.</p>
+    <h2>In a day</h2>
+    <div class="scroll"><table class="wikitable">
+      <tr><th>Meal</th><th>Times a day</th>${MACRO_HEAD}</tr>
+      ${all.map(a => `<tr><th scope="row">${a.m.name}</th><td class="n">${a.m.times}×</td>${macroCells(scale(a.one, a.m.times))}</tr>`).join("")}
+      <tr class="total"><th scope="row">Total</th><td></td>${macroCells(day)}</tr>
+    </table></div>
+    ${all.map(a => `<h2>${a.m.name}</h2>
+      <p class="meta">Eaten ${a.m.times === 1 ? "once" : a.m.times === 2 ? "twice" : a.m.times + " times"} a day.</p>
+      <div class="scroll"><table class="wikitable">
+        <tr><th>Amount</th><th>Item</th>${MACRO_HEAD}</tr>
+        ${a.items.map(i => `<tr><td class="n">${i.amount}</td><td>${i.name}</td>${macroCells(i.n)}</tr>`).join("")}
+        <tr><th scope="row" colspan="2">One meal</th>${macroCells(a.one)}</tr>
+        ${a.m.times > 1 ? `<tr><th scope="row" colspan="2">${a.m.times}× a day</th>${macroCells(scale(a.one, a.m.times))}</tr>` : ""}
+      </table></div>`).join("")}
+    <h2>Notes</h2>
+    <ol class="notes">
+      <li>Nutrition from USDA FoodData Central. A recipe's servings use its newest batch, so the numbers follow the latest bake.</li>
+    </ol>`;
 }
 
 function bread(br) {
@@ -150,8 +207,9 @@ function render() {
   const [id, date] = location.hash.replace(/^#\/?/, "").split("/");
   const br = RECIPES.find(x => x.id === id);
   const b = br && BATCHES.find(x => x.recipe === id && x.date === date);
-  document.getElementById("page").innerHTML = b ? batch(br, b) : br ? bread(br) : home();
-  document.title = b ? `${br.name}, ${longDate(b.date)} – Recipe testing` : br ? `${br.name} – Recipe testing` : "Recipe testing";
+  const isMeals = id === "meal-macros";
+  document.getElementById("page").innerHTML = isMeals ? meals() : b ? batch(br, b) : br ? bread(br) : home();
+  document.title = isMeals ? "Meal macros – Recipe testing" : b ? `${br.name}, ${longDate(b.date)} – Recipe testing` : br ? `${br.name} – Recipe testing` : "Recipe testing";
   window.scrollTo(0, 0);
 }
 addEventListener("hashchange", render);
